@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Delivery System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #e65100;
+        }
+
+        button {
+            background-color: #e65100;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #bf360c;
+        }
+
+        #restaurantList {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .restaurant {
+            background-color: white;
+            padding: 20px;
+            width: 230px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .restaurant h2 {
+            color: #e65100;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Online Food Delivery System</h1>
+
+    <button onclick="loadRestaurants()">
+        Load Restaurants
+    </button>
+
+    <section id="restaurantList">
+        <p>Click the button to load restaurant details.</p>
+    </section>
+
+    <script>
+        async function loadRestaurants() {
+
+            const restaurantList = document.getElementById("restaurantList");
+
+            try {
+                const response = await fetch("restaurants.json");
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch restaurant data");
+                }
+
+                const restaurants = await response.json();
+
+                restaurantList.innerHTML = "";
+
+                restaurants.forEach(restaurant => {
+
+                    const div = document.createElement("div");
+                    div.className = "restaurant";
+
+                    div.innerHTML = `
+                        <h2>${restaurant.name}</h2>
+                        <p><b>Category:</b> ${restaurant.category}</p>
+                        <p><b>Location:</b> ${restaurant.location}</p>
+                    `;
+
+                    restaurantList.appendChild(div);
+                });
+
+            } catch (error) {
+
+                restaurantList.innerHTML =
+                    "<p>Error loading restaurant details!</p>";
+
+                console.log("Error:", error);
+            }
+        }
+    </script>
+
+</body>
+</html>
